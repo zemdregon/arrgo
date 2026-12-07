@@ -19,7 +19,7 @@ RUN mkdir -p /out \
     && GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -ldflags "-s -w -X github.com/arrgo/arrgo/internal/buildinfo.Version=${VERSION} -X github.com/arrgo/arrgo/internal/buildinfo.Commit=${COMMIT} -X github.com/arrgo/arrgo/internal/buildinfo.BuildTime=${BUILD_DATE}" -o /out/arrgo-master ./cmd/arrgo-master \
     && GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -ldflags "-s -w -X github.com/arrgo/arrgo/internal/buildinfo.Version=${VERSION} -X github.com/arrgo/arrgo/internal/buildinfo.Commit=${COMMIT} -X github.com/arrgo/arrgo/internal/buildinfo.BuildTime=${BUILD_DATE}" -o /out/arrgo-worker ./cmd/arrgo-worker
 
-FROM alpine:3.22
+FROM alpine:3.25
 ARG VERSION=dev
 ARG COMMIT=unknown
 ARG BUILD_DATE=unknown
